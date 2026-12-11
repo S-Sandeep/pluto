@@ -1,8 +1,10 @@
 import axios from "axios";
 import { getDeviceId, MOD_KEY_STORAGE } from "./device";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-export const API = 'http://localhost:8000/api/';
+const BACKEND_URL = (
+"pluto-production-ef3a6a54.up.railway.app" || "http://localhost:8000"
+).replace(/\/+$/, "");
+export const API = `${BACKEND_URL}/api/`;
 
 const client = axios.create({ baseURL: API });
 
